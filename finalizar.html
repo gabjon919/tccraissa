@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finalizar Compra - Gás-Safe</title>
+  <style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #e6f2ff, #b3d1f2);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+.titulo {
+  font-family: 'Oswald', sans-serif;
+  text-align: center;
+  font-size: 35px;
+  color: #0d47a1;
+  margin-top: 10px;
+}
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+h1 {
+  color: #1a3c91;
+  font-family: 'Oswald', sans-serif;
+  margin-bottom: 20px;
+}
+.produto-resumo {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  align-items: center;
+}
+.produto-resumo img {
+  width: 150px;
+  height: auto;
+  border-radius: 10px;
+}
+.produto-info {
+  font-size: 18px;
+  color: #333;
+}
+.produto-info strong {
+  color: #1a3c91;
+  font-family: 'Oswald', sans-serif;
+  font-size: 26px;
+}
+.produto-info p.preco {
+  color: green;
+  font-weight: bold;
+  font-size: 18px;
+}
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+}
+form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  box-sizing: border-box;
+  color: #333;
+}
+form input:focus {
+  outline: none;
+  border: 2px solid #7cbcff;
+  box-shadow: 0 0 5px #7cbcff;
+}
+button {
+  background-color: #1a3c91;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 100%;
+}
+button:hover {
+  background-color: #1451c7;
+}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1 class="titulo">Finalize sua compra</h1>
+
+    <div class="produto-resumo">
+      <img src="https://www.researchgate.net/profile/Gustavo-Alves-4/publication/323735151/figure/fig19/AS:614195439616031@1523447012900/Figura-1-Sistema-de-deteccao-e-monitoramento-de-vazamento-de-gas-em-funcionamento-Fonte_Q320.jpg" alt="Kit Gás-Safe" />
+      <div class="produto-info">
+        <p><strong>Kit Gás-Safe</strong></p>
+        <p class="preco">Preço: R$ 350,00</p>
+      </div>
+    </div>
+
+    <form onsubmit="redirecionar(event)">
+      <label for="nome">Nome Completo</label>
+      <input type="text" id="nome" name="nome" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="telefone">Telefone</label>
+      <input type="tel" id="telefone" name="telefone" required />
+
+      <label for="endereco">Endereço de Entrega</label>
+      <input type="text" id="endereco" name="endereco" required />
+
+      <button type="submit">Ir para Pagamento</button>
+    </form>
+  </div>
+
+  <script>
+    function redirecionar(event) {
+      event.preventDefault();
+      // Aqui poderia salvar os dados em localStorage se quiser usar depois
+      window.location.href = "pagamento.html";
+    }
+  </script>
+</body>
+</html>

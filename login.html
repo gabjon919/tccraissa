@@ -1,0 +1,208 @@
+<?php
+$erro_msg=null;
+if(isset($_POST['conectar']))
+{
+	$erro_msg =null;
+	error_reporting(E_ALL); // remover depois de efetuar todos os testes
+	// Inicia uma nova sessão
+	session_start();
+	// Abre a conexão com Banco de Dados
+	require_once 'includes\config.php';	
+
+	// Verifica se o email ou a senha estão em branco 
+	if(empty($_POST['email']) || empty($_POST['senha'])) {
+		// Se estiver, irá voltar para pedir a email/senha novamente
+		header('Location: index.php');
+		exit();
+	}
+	// Guarda o email e a senha em variáveis para consultar no banco de dados
+	// e evita que seja colocado SQL Injection 
+	/*A função mysqli_real_scape_string() serve para limpar a string que, no caso,
+	 será enviada ao banco de dados. Essa função ajuda na prevenção de SQL Injection,
+	 pois não deixa que alguns caracteres como \n, ', ", entre outros quebrem sua 
+	 query ou mesmo cheguem no seu BD e assim cause algum estrago.*/
+	$email = mysqli_real_escape_string($conexao, $_POST['email']);
+	$senha = mysqli_real_escape_string($conexao, $_POST['senha']);	
+	// Faz a consulta no banco de dados e verifica se o email e senha conferi
+	$query = "select * from pessoas where email = '{$email}' 
+	and senha = '{$senha}'";
+	//executa a consulta 
+	$result = mysqli_query($conexao, $query);
+	// guarda o resultado em um vetor 
+	$row = mysqli_num_rows($result);
+	// Se o vetor retornar maior que 1 indica que existe um dado valido 
+	if($row == 1) {
+		// Salva os dados encontrados na sessão
+		$consulta = mysqli_fetch_assoc($result);
+		$_SESSION['usuarionivel'] =1;//$consulta['nivel'];
+		$_SESSION['email'] = $email;
+		/*
+		$_SESSION['senha'] = $row['senha'];*/
+		header('Location: admin-index.php');
+		exit();
+	} else {
+		$_SESSION['erro_msg']="Usuário ou senha inválido!";
+	}
+	$erro_msg = isset($_SESSION['erro_msg'])?$_SESSION['erro_msg']:null;
+	//Limpa o vetor erro
+	unset($_SESSION['erro_msg']);
+}
+
+?>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+    }
+
+    .login-container {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #16345f;
+      margin-bottom: 10px;
+      font-size: 40px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #5a5f5f;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #458fda;
+      box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 25px;
+      background-color: #16345f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #2337a8;
+    }
+
+    .link-container {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    a {
+      color: #007BFF;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .password-container svg {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      fill: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>Login</h1>
+    <form id="loginForm">
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="senha">Senha:</label>
+      <div class="password-container">
+        <input type="password" id="senha" name="senha" required>
+        <svg onclick="toggleSenha()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+        </svg>
+      </div>
+
+      <input type="submit" class="btn" value="Entrar">
+    </form>
+
+    <div class="link-container">
+      <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </div>
+  </div>
+
+  <script>
+    function toggleSenha() {
+      const senha = document.getElementById("senha");
+      senha.type = senha.type === "password" ? "text" : "password";
+    }
+
+    // Redireciona ao sistema_web.html após "login"
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // Impede envio real
+      // Aqui você pode validar os dados se quiser
+      window.location.href = "sistema2_web.html"; // Redireciona para o sistema
+    });
+  </script>
+
+</body>
+</html>
+

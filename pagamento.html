@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Escolher Forma de Pagamento - Gás-Safe</title>
+<style>
+:root {
+  --bg:#b3d1f2;
+  --container:#185074;
+  --text:#fff;
+  --muted:#cbd5e1;
+}
+
+*{box-sizing:border-box;}
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin:0;
+  padding:20px;
+}
+
+.container{
+  max-width:600px;
+  margin:110px auto;
+  background: var(--container);
+  padding:30px 20px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.5);
+  text-align:center;
+}
+
+h2{
+  margin-bottom:25px;
+  font-size:26px;
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+button{
+  padding:15px;
+  border:none;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition: background 0.3s;
+  color:#fff;
+}
+
+.btn-pix{
+  background:#00796b;
+}
+.btn-pix:hover{
+  background:#009688;
+}
+
+.btn-cartao{
+  background:#8e44ad;
+}
+.btn-cartao:hover{
+  background:#8e44ad;
+}
+.note{
+  margin-top:20px;
+  font-size:14px;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Escolha a forma de pagamento</h2>
+
+  <div class="options">
+    <button class="btn-pix" onclick="window.location.href='pix.html'">💸 Pagar com Pix</button>
+    <button class="btn-cartao" onclick="window.location.href='cartaodecredito.html'">💳 Pagar com Cartão</button>
+  </div>
+
+  <p class="note">Selecione a forma de pagamento preferida para concluir sua compra.</p>
+</div>
+
+</body>
+</html>

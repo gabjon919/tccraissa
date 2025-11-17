@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pagamento por Pix - Gás-Safe</title>
+<style>
+:root {
+  --bg:#b3d1f2;
+  --container:#185074;
+  --blue:#1981bd;
+  --text:#fff;
+  --muted:#cbd5e1;
+  --border:#3754a3;
+}
+
+*{box-sizing:border-box;}
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin:0;
+  padding:20px;
+}
+
+.container{
+  max-width:700px;
+  margin:30px auto;
+  background: var(--container);
+  padding:22px;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.5);
+  text-align:center;
+}
+
+.qr-code{
+  margin:20px 0;
+  padding:12px;
+  background: rgba(255,255,255,0.05);
+  border-radius:10px;
+  display:inline-block;
+}
+
+.key{
+  font-family: monospace;
+  font-size:16px;
+  margin:12px 0;
+  word-break: break-all;
+  color: var(--text);
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  background: #004080;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  transition: background 0.3s;
+  margin:8px 0;
+}
+button:hover{ background:#0066cc; }
+.note{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:8px;
+}
+</style>
+</head>
+<body>
+
+
+<div class="container">
+  <h2>Pagamento por Pix</h2>
+  <p>Use o QR Code abaixo para pagar rapidamente com seu aplicativo de banco ou Pix.</p>
+
+  <div class="qr-code">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020126580014BR.GOV.BCB.PIX0114seu_pix_aqui5204000053039865404199.005802BR5925Gás-Safe LTDA6009SAO PAULO62070503***6304ABCD" alt="QR Code Pix">
+  </div>
+
+  <div class="key">
+    Chave Pix: <span id="pixKey">35 99133-3505</span>
+  </div>
+
+  <button id="copyBtn">Copiar Chave</button>
+  <button id="confirmBtn">Confirmar Pagamento</button>
+
+</div>
+
+<script>
+const pixKey=document.getElementById('pixKey');
+const copyBtn=document.getElementById('copyBtn');
+const confirmBtn=document.getElementById('confirmBtn');
+
+copyBtn.addEventListener('click',()=>{
+  navigator.clipboard.writeText(pixKey.textContent.trim());
+  alert('Chave Pix copiada!');
+});
+
+confirmBtn.addEventListener('click',()=>{
+  confirmBtn.textContent='Pagamento confirmado ✓';
+  confirmBtn.disabled=true;
+  setTimeout(()=> window.location.href='obrigado.html',800);
+});
+</script>
+
+</body>
+</html>

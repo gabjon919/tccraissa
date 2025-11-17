@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gás-Safe | Página de Compra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Estilo geral do corpo da página */
+    body {
+      font-family: 'Poppins', sans-serif; /* Fonte principal da página */
+      margin: 0; /* Remove margens padrão */
+      padding: 0; /* Remove padding padrão */
+      background: linear-gradient(to right, #e6f2ff, #b3d1f2); /* Fundo degradê azul claro */
+      color: #333; /* Cor padrão do texto */
+    }
+
+    /* Estilo da barra de navegação */
+    .navbar {
+      background-color: #1f3b73; /* Fundo azul escuro */
+      display: flex; /* Usa flexbox para organizar os links */
+      justify-content: center; /* Centraliza os links horizontalmente */
+      gap: 30px; /* Espaço entre os links */
+      padding: 15px 0; /* Espaçamento vertical */
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra suave abaixo da navbar */
+    }
+
+    /* Estilo dos links da navbar */
+    .navbar a {
+      color: white; /* Cor branca do texto */
+      text-decoration: none; /* Remove sublinhado */
+      padding: 10px 18px; /* Espaçamento interno dos links */
+      border-radius: 8px; /* Bordas arredondadas */
+      transition: background 0.3s, transform 0.2s; /* Transições suaves para hover */
+      font-weight: 500; /* Peso da fonte */
+      font-size: 16px; /* Tamanho da fonte */
+      white-space: nowrap; /* Impede quebra de linha nos links */
+    }
+
+    /* Efeito hover nos links da navbar */
+    .navbar a:hover {
+      background-color: #3a6dc3; /* Fundo azul claro no hover */
+      transform: scale(1.05); /* Aumenta levemente o link */
+    }
+
+    /* Container branco que envolve o conteúdo principal */
+    .container {
+      max-width: 900px; /* Largura máxima menor para reduzir laterais */
+      margin: 60px auto 40px auto; /* Centraliza com margem superior e inferior */
+      padding: 20px 25px; /* Espaçamento interno, um pouco maior nas laterais */
+      background: white; /* Fundo branco */
+      border-radius: 10px; /* Bordas arredondadas */
+      box-shadow: 0 0 15px rgba(0,0,0,0.1); /* Sombra suave ao redor */
+    }
+
+    /* Container do produto com display flex */
+    .produto {
+      display: flex; /* Organiza imagem e texto lado a lado */
+      flex-wrap: wrap; /* Permite quebra em telas menores */
+      gap: 20px; /* Espaçamento entre imagem e texto */
+    }
+
+    /* Info do produto (texto) - no mobile ficará acima da imagem */
+    .produto .info {
+      order: -1; /* Força o texto aparecer antes da imagem no flex (mobile) */
+    }
+
+    /* Caixa da imagem do produto */
+    .imagem-produto {
+      width: 300px; /* Largura fixa no desktop */
+      height: 300px; /* Altura fixa no desktop */
+      background-color: #e0e0e0; /* Fundo cinza claro */
+      border-radius: 10px; /* Bordas arredondadas */
+      display: flex; /* Flex para centralizar a imagem */
+      align-items: center; /* Alinha verticalmente ao centro */
+      justify-content: center; /* Alinha horizontalmente ao centro */
+      text-align: center; /* Texto centralizado (se usar texto aqui) */
+      color: #555; /* Cor do texto (se houver) */
+      font-size: 16px; /* Tamanho do texto */
+    }
+
+    /* Estilo da imagem dentro do container */
+    .imagem-produto img {
+      width: 90%; /* A imagem ocupa 90% da caixa */
+      height: 90%; /* Altura proporcional */
+      object-fit: contain; /* Ajusta a imagem para caber dentro da caixa sem cortar */
+      border-radius: 12px; /* Bordas arredondadas na imagem */
+      background-color: #fff; /* Fundo branco atrás da imagem */
+      image-rendering: crisp-edges; /* Melhora nitidez */
+      filter: contrast(110%) saturate(115%) brightness(1.02); /* Ajusta contraste, saturação e brilho para melhor visual */
+    }
+
+    /* Estilo do bloco de informações do produto (texto) */
+    .info {
+      flex: 1; /* Ocupa o espaço restante do container flex */
+    }
+
+    /* Título do produto */
+    .info h2 {
+      font-family: 'Oswald', sans-serif; /* Fonte diferenciada para título */
+      font-size: 36px; /* Tamanho grande */
+      color: #1a3c91; /* Azul escuro */
+      margin-bottom: 12px; /* Espaço abaixo */
+    }
+
+    /* Preço em destaque */
+    .preco {
+      font-size: 25px; /* Fonte grande */
+      color: green; /* Verde */
+      margin: 5px 0 15px 0; /* Margem superior e inferior */
+    }
+
+    /* Botão de compra */
+    .botao-compra {
+      margin-top: 5px;
+      background-color: #232199; /* Azul escuro */
+      color: white; /* Texto branco */
+      padding: 12px 24px; /* Espaçamento interno */
+      font-size: 16px; /* Tamanho da fonte */
+      border: none; /* Sem bordas */
+      border-radius: 6px; /* Bordas arredondadas */
+      cursor: pointer; /* Cursor mãozinha */
+    }
+
+    /* Efeito hover no botão */
+    .botao-compra:hover {
+      background-color: #1d62b1; /* Azul mais claro no hover */
+    }
+
+    /* Seções com margem superior */
+    .secao {
+      margin-top: 40px;
+    }
+
+    /* Títulos das seções */
+    .secao h3 {
+      font-family: 'Oswald', sans-serif; /* Fonte título */
+      font-size: 28px; /* Tamanho grande */
+      color: #1a3c91; /* Azul escuro */
+      margin-bottom: 10px; /* Espaço abaixo */
+    }
+
+    /* Parágrafos e itens da lista */
+    .container p, .lista-componentes li {
+      font-size: 18px; /* Fonte confortável para leitura */
+      line-height: 1.6; /* Espaçamento entre linhas */
+    }
+
+    /* Lista de componentes */
+    .lista-componentes {
+      list-style-type: square; /* Marcador quadrado */
+      padding-left: 20px; /* Recuo da lista */
+    }
+
+    /* Rodapé simples */
+    footer {
+      text-align: center; /* Centraliza texto */
+      padding: 20px;
+      background-color: #e3f2fd; /* Fundo azul claro */
+      margin-top: 40px;
+    }
+
+    /* === Estilos responsivos para telas até 768px (celulares/tablets) === */
+    @media (max-width: 768px) {
+      /* Container branco um pouco mais estreito no celular */
+      .container {
+        max-width: 85%; /* Ocupa quase toda a largura */
+        padding: 15px 15px; /* Menos padding lateral */
+        margin: 40px auto 30px auto; /* Margem reduzida */
+      }
+
+      /* Produto vira coluna para empilhar imagem e texto */
+      .produto {
+        flex-direction: column; /* Empilha verticalmente */
+        align-items: center; /* Centraliza itens */
+      }
+
+      /* Texto do produto aparece acima da imagem */
+      .produto .info {
+        order: 0; /* Remove ordem negativa para ficar normal */
+        width: 100%; /* Usa largura total */
+        margin-bottom: 15px; /* Espaço abaixo do texto */
+      }
+
+      /* Imagem menor e responsiva */
+      .imagem-produto {
+        width: 90%; /* Ocupa 90% da largura da tela */
+        max-width: 300px; /* Limite máximo */
+        height: auto; /* Altura proporcional automática */
+      }
+
+      /* Imagem dentro da caixa com largura e altura automáticas */
+      .imagem-produto img {
+        width: 100%;
+        height: auto;
+      }
+
+      /* Título do produto menor e centralizado no celular */
+      .info h2 {
+        font-size: 28px;
+        text-align: center;
+      }
+
+      /* Preço menor e centralizado */
+      .preco {
+        font-size: 22px;
+        text-align: center;
+      }
+
+      /* Botão ocupa toda largura e fonte maior */
+      .botao-compra {
+        width: 100%;
+        font-size: 18px;
+      }
+
+      /* Textos das seções menores para celular */
+      .container p, .lista-componentes li {
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      /* Títulos das seções menores e centralizados */
+      .secao h3 {
+        font-size: 24px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="compra.html">Produto</a>
+    <a href="acesso.html">sistema web</a>
+  </div>
+
+  <div class="container">
+    <div class="produto">
+      <div class="info">
+        <h2>Kit Gás-Safe</h2>
+        <p class="preco"><strong>R$ 135,00</strong></p>
+        <p>Com o Gás-Safe, você monitora o nível do gás, recebe alertas em caso de vazamento, e acompanha o consumo no seu celular.</p>
+        <button class="botao-compra" onclick="location.href='cadastro_compra.php'">Quero Comprar</button>
+      </div>
+
+      <div class="imagem-produto">
+        <img src="https://www.researchgate.net/profile/Gustavo-Alves-4/publication/323735151/figure/fig19/AS:614195439616031@1523447012900/Figura-1-Sistema-de-deteccao-e-monitoramento-de-vazamento-de-gas-em-funcionamento-Fonte_Q320.jpg" alt="Imagem do Produto Gás-Safe" />
+      </div>
+    </div>
+
+    <div class="secao">
+      <h3>Componentes do Produto:</h3>
+      <ul class="lista-componentes">
+        <li>Sensor de Gás MQ-2</li>
+        <li>Sensor de Peso 20kg</li>
+        <li>Display LCD</li>
+        <li>Arduino com Wi-Fi</li>
+        <li>Fios jumper macho-macho</li>
+      </ul>
+    </div>
+
+    <div class="secao">
+      <h3>Sobre o Projeto:</h3>
+      <p>O Gás-Safe foi desenvolvido para garantir a segurança e praticidade no uso de gás em residências. Com ele, é possível:</p>
+      <ul class="lista-componentes">
+        <li>Verificar em tempo real o nível do gás no botijão</li>
+        <li>Receber alertas por SMS e alarme sonoro em caso de vazamento</li>
+        <li>Estimar a quantidade de dias restantes antes do gás acabar</li>
+        <li>Monitorar tudo através do sistema web no seu celular</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Gás-Safe. Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>

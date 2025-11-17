@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gás-Safe | Sistema Web</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f8fc;
+    color: #000;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  header {
+    background-color: #0d47a1;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.5em;
+  }
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .username {
+    font-size: 0.95em;
+    color: white;
+  }
+  .container {
+    padding: 30px;
+  }
+  .cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .card {
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1 1 250px;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    border: 2px solid transparent;
+    color: #000;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    border: 2px solid #0d47a1;
+  }
+  .card h2 {
+    font-size: 1.2em;
+    color: #0d47a1;
+    margin-bottom: 10px;
+  }
+  .alert {
+    margin-top: 30px;
+    background-color: #ffebee;
+    color: #b71c1c;
+    padding: 20px;
+    border-left: 6px solid #d32f2f;
+    border-radius: 8px;
+    font-weight: bold;
+  }
+  .section {
+    margin-top: 40px;
+  }
+  .section h2 {
+    color: #0d47a1;
+    margin-bottom: 15px;
+  }
+  .graph {
+  background-color: white;
+  height: 250px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 15px;
+  color: #888;
+
+  /* Adicione essas 3 linhas: */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    color: #000;
+  }
+  th, td {
+    padding: 15px;
+    text-align: left;
+  }
+  th {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+  }
+  tr:nth-child(even) {
+    background-color: #f1f8ff;
+  }
+  footer {
+    margin-top: 50px;
+    text-align: center;
+    padding: 20px;
+    color: #888;
+  }
+  #darkModeToggle {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  #darkModeToggle:hover {
+    background-color: white;
+    color: #0d47a1;
+    border-color: #0d47a1;
+  }
+  #darkModeToggle .icon {
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  body.dark-mode {
+    background-color: #0d1117;
+    color: #e6f1ff;
+  }
+  body.dark-mode header {
+    background-color: #0a1a2f;
+    color: #58a6ff;
+  }
+  body.dark-mode a {
+    color: #58a6ff;
+  }
+  body.dark-mode .card {
+    background-color: #161b22;
+    color: #e6f1ff;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  body.dark-mode .card:hover {
+    border-color: #58a6ff;
+    box-shadow: 0 10px 20px rgba(88, 166, 255, 0.2);
+    transform: translateY(-6px);
+  }
+  body.dark-mode .card h2 {
+    color: #58a6ff;
+  }
+  body.dark-mode .alert {
+    background-color: #b91c1c22;
+    border: 1px solid #ff4c4c;
+    color: #ff8080;
+  }
+  body.dark-mode .section h2 {
+    color: #58a6ff;
+  }
+  body.dark-mode .graph {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    color: #8b949e;
+    box-shadow: none;
+  }
+  body.dark-mode table {
+    background-color: #161b22;
+    color: #e6f1ff;
+    border: 1px solid #30363d;
+    box-shadow: none;
+  }
+  body.dark-mode th {
+    background-color: #21262d;
+    color: #58a6ff;
+  }
+  body.dark-mode tr:nth-child(even) {
+    background-color: #1c2128;
+  }
+  body.dark-mode footer {
+    color: #5c6370;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gás-Safe - Sistema Web</h1>
+  <div style="display: flex; align-items: center; gap: 20px;">
+    <button id="darkModeToggle"><span class="icon">🌙</span> Modo Escuro</button>
+    <div class="user-profile">
+      <div class="avatar" id="avatar">
+        <img id="profile-img" src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Usuário" />
+      </div>
+      <span class="username" id="username">Usuário</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="cards">
+    <div class="card" id="nivelGasCard">
+      <h2>Nível de Gás</h2>
+      <p><strong id="nivelGasText">13 kg de 13 kg</strong></p>
+    </div>
+    <div class="card" id="previsaoDuracaoCard">
+      <h2>Previsão de Duração</h2>
+      <p><strong id="previsaoDuracaoText">Calculando...</strong></p>
+    </div>
+    <div class="card">
+      <h2>Status dos Sensores</h2>
+      <p><strong>Todos funcionando</strong></p>
+    </div>
+  </div>
+
+  <div class="alert">
+    ⚠ Vazamento detectado! Sistema de alarme ativado e SMS enviado!
+  </div>
+
+  <div class="section">
+    <h2>Gráfico de Consumo (últimos 7 dias)</h2>
+    <div class="graph">
+      <canvas id="meuGrafico"></canvas>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Histórico de Alertas</h2>
+    <table>
+      <tr>
+        <th>Data</th>
+        <th>Tipo de Alerta</th>
+        <th>Ação Tomada</th>
+      </tr>
+      <tr>
+        <td>08/07/2025</td>
+        <td>Vazamento detectado</td>
+        <td>SMS enviado</td>
+      </tr>
+      <tr>
+        <td>06/07/2025</td>
+        <td>Baixo nível de gás</td>
+        <td>Notificação enviada</td>
+      </tr>
+    </table>
+  </div>
+
+  <footer>
+    &copy; 2025 Gás-Safe - Monitoramento Inteligente
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Botão modo escuro
+  const toggleButton = document.getElementById('darkModeToggle');
+  toggleButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if(document.body.classList.contains('dark-mode')) {
+      toggleButton.innerHTML = '☀️ Modo Claro';
+    } else {
+      toggleButton.innerHTML = '<span class="icon">🌙</span> Modo Escuro';
+    }
+    atualizarGraficoCores();
+  });
+
+  // Dados consumo diário em kg (exemplo)
+  const consumoDiario = [1.2, 1.0, 1.3, 1.1, 1.4, 1.2, 1.0]; // Segunda a Domingo
+
+  const totalGas = 13; // kg no botijão
+
+  // Calcula a quantidade de gás restante por dia (acumulado)
+  function calcularGasRestantePorDia(consumos, total) {
+    let restantes = [];
+    let gasRestante = total;
+    for(let i = 0; i < consumos.length; i++) {
+      gasRestante -= consumos[i];
+      restantes.push(gasRestante < 0 ? 0 : gasRestante);
+    }
+    return restantes;
+  }
+
+  // Calcula a previsão de dias restantes baseando-se no gás restante do último dia disponível e no consumo médio
+  function calcularDiasRestantes(gasRestante, consumoMedio) {
+    return Math.max(0, Math.round(gasRestante / consumoMedio));
+  }
+
+  // Atualiza o texto do cartão "Previsão de Duração"
+  function atualizarPrevisao(consumoDiario, totalGas) {
+    const gasRestanteUltimoDia = calcularGasRestantePorDia(consumoDiario, totalGas).slice(-1)[0];
+    const consumoMedio = consumoDiario.reduce((a,b) => a+b, 0) / consumoDiario.length;
+    const diasRestantes = calcularDiasRestantes(gasRestanteUltimoDia, consumoMedio);
+    document.getElementById('previsaoDuracaoText').textContent = `${diasRestantes} dias restantes`;
+    document.getElementById('nivelGasText').textContent = `${gasRestanteUltimoDia.toFixed(2)} kg de ${totalGas} kg`;
+  }
+
+  atualizarPrevisao(consumoDiario, totalGas);
+
+  const ctx = document.getElementById('meuGrafico').getContext('2d');
+
+  // Gas restante por dia para tooltip (antes do consumo daquele dia)
+  const gasRestanteAntesDoDia = [totalGas];
+  for(let i = 0; i < consumoDiario.length - 1; i++) {
+    gasRestanteAntesDoDia.push(gasRestanteAntesDoDia[i] - consumoDiario[i]);
+  }
+
+  let meuGrafico = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+      datasets: [{
+        label: 'Consumo de Gás (kg)',
+        data: consumoDiario,
+        backgroundColor: '#0d47a1',
+        hoverBackgroundColor: '#145ab9',
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              const consumo = context.parsed.y;
+              const diaIndex = context.dataIndex;
+              // gás restante antes do consumo daquele dia
+              const gasAntes = gasRestanteAntesDoDia[diaIndex];
+              const consumoMedio = consumoDiario.reduce((a,b) => a+b, 0) / consumoDiario.length;
+              const diasRestantesSimulados = calcularDiasRestantes(gasAntes - consumo, consumoMedio);
+              return [
+                `Consumo: ${consumo} kg`,
+                `Estimativa após uso: ${diasRestantesSimulados} dias restantes`
+              ];
+            }
+          }
+        },
+        legend: {
+          labels: {
+            color: document.body.classList.contains('dark-mode') ? '#e6f1ff' : '#0d47a1'
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: document.body.classList.contains('dark-mode') ? '#e6f1ff' : '#000'
+          }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: {
+            color: document.body.classList.contains('dark-mode') ? '#e6f1ff' : '#000'
+          }
+        }
+      }
+    }
+  });
+
+  function atualizarGraficoCores() {
+    meuGrafico.options.plugins.legend.labels.color = document.body.classList.contains('dark-mode') ? '#e6f1ff' : '#0d47a1';
+    meuGrafico.options.scales.x.ticks.color = document.body.classList.contains('dark-mode') ? '#e6f1ff' : '#000';
+    meuGrafico.options.scales.y.ticks.color = document.body.classList.contains('dark-mode') ? '#e6f1ff' : '#000';
+    meuGrafico.update();
+  }
+</script>
+</body>
+</html>
